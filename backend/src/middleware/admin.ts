@@ -6,6 +6,8 @@ const admin = (
   res: Response,
   next: NextFunction
 ): void => {
+  console.log("Admin Middleware req.user:", req.user);
+
   if (!req.user) {
     res.status(401).json({
       success: false,
@@ -15,6 +17,8 @@ const admin = (
   }
 
   if (req.user.role !== "admin") {
+    console.log("Current Role:", req.user.role);
+
     res.status(403).json({
       success: false,
       message: "Access denied. Admin only.",
